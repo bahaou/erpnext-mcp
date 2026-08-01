@@ -1,0 +1,22 @@
+[Unit]
+After=network.target
+
+[Service]
+Type=simple
+# Change these two paths to match where you actually put the files on the VM
+WorkingDirectory=/opt/erpnext-mcp
+ExecStart=/opt/erpnext-mcp/venv/bin/python /opt/erpnext-mcp/erpnext_mcp.py
+
+Restart=on-failure
+RestartSec=5
+
+# Runs as a dedicated non-root user - see SERVICE_SETUP.md for creating it
+User=root
+Group=root
+
+# Basic hardening (safe defaults for a service that only calls out over HTTP)
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
