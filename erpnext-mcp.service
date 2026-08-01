@@ -10,7 +10,7 @@ ExecStart=/opt/erpnext-mcp/venv/bin/python /opt/erpnext-mcp/erpnext_mcp.py
 Restart=on-failure
 RestartSec=5
 
-# Runs as a dedicated non-root user - see SERVICE_SETUP.md for creating it
+# user
 User=root
 Group=root
 
